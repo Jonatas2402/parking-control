@@ -1,5 +1,6 @@
 package com.api.parking_control.DTOs;
 
+import com.api.parking_control.models.ParkingSpotModel;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -20,4 +21,17 @@ public record ParkingSpotDTO(@NotBlank(message = "O campo parkingNumber não pod
                              String apartment,
                              @NotBlank(message = "Este campo não pode fica em branco")
                              String block) {
+    public ParkingSpotModel toEntity(){
+        ParkingSpotModel parkingSpotModel = new ParkingSpotModel();
+        parkingSpotModel.setParkingSpotNumber(parkingNumber);
+        parkingSpotModel.setLicensePlateCar(licensePlateCar);
+        parkingSpotModel.setBrandCar(brandCar);
+        parkingSpotModel.setModelCar(modelCar);
+        parkingSpotModel.setColorCar(colorCar);
+        parkingSpotModel.setReponsibleName(responsibleName);
+        parkingSpotModel.setApartment(apartment);
+        parkingSpotModel.setBlock(block);
+        return parkingSpotModel;
+    }
 }
+
