@@ -32,7 +32,7 @@ public class ParkingSpotService {
         return parkingSportRepository.existsByApartmentAndBlock(apartment, block);
     }
 
-    public List<ParkingSpotModel> findAll(ParkingSpotModel parkingSpotModel){
+    public List<ParkingSpotModel> findAll(){
         return parkingSportRepository.findAll();
     }
 

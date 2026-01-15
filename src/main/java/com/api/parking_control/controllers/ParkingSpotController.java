@@ -4,7 +4,6 @@ import com.api.parking_control.DTOs.ParkingSpotDTO;
 import com.api.parking_control.models.ParkingSpotModel;
 import com.api.parking_control.services.ParkingSpotService;
 import jakarta.validation.Valid;
-import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -40,8 +39,8 @@ public class ParkingSpotController {
         return ResponseEntity.status(HttpStatus.CREATED).body(parkingSpotService.save(parkingSpotModel));
     }
     @GetMapping
-    public ResponseEntity<List<ParkingSpotModel>> findAll(ParkingSpotModel parkingSpotModel) {
-        return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll(parkingSpotModel));
+    public ResponseEntity<List<ParkingSpotModel>> findAll() {
+        return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.findAll());
     }
     @GetMapping("{id}")
     public ResponseEntity<Object> findById(@PathVariable("id")UUID id) {
