@@ -60,14 +60,7 @@ public class ParkingSpotController {
         return ResponseEntity.status(HttpStatus.OK).body("Vaga de estacionamento excluída com sucesso.");
     }
     @PutMapping("{id}")
-    public ResponseEntity<Object> updateParkingSpot(@PathVariable("id") UUID id, @RequestBody @Valid ParkingSpotDTO parkingSpotDTO) {
-        Optional<ParkingSpotModel> parkingSpotModelOptional = parkingSpotService.findById(id);
-        if (!parkingSpotModelOptional.isPresent()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Vaga não encontrada.");
-        }
-        var parkingSpotModel = parkingSpotDTO.toEntity();
-        parkingSpotModel.setId(parkingSpotModelOptional.get().getId());
-        parkingSpotModel.setRegistrationDate(parkingSpotModelOptional.get().getRegistrationDate());
-        return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.save(parkingSpotModel));
+    public ResponseEntity<Object> updateParkingSpot(@PathVariable("id") UUID id, @RequestBody @Valid ParkingSpotModel parkingSpotModel) {
+        return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.Atualiza(id,parkingSpotModel));
     }
 }

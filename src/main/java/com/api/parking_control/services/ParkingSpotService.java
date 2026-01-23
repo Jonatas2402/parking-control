@@ -11,7 +11,7 @@ import java.util.UUID;
 @Service
 public class ParkingSpotService {
     final ParkingSportRepository parkingSportRepository;
-
+    /*Melhor forma de injetar um componente é via construtor.*/
     public ParkingSpotService(ParkingSportRepository parkingSportRepository) {
         this.parkingSportRepository = parkingSportRepository;
     }
@@ -42,5 +42,21 @@ public class ParkingSpotService {
 
     public void delete(ParkingSpotModel parkingSpotModel){
         parkingSportRepository.delete(parkingSpotModel);
+    }
+    public ParkingSpotModel Atualiza(UUID id, ParkingSpotModel parkingSpotModel){
+        ParkingSpotModel buscaId = parkingSportRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Id não encontrado."));
+
+        buscaId.setParkingSpotNumber(parkingSpotModel.getParkingSpotNumber());
+        buscaId.setColorCar(parkingSpotModel.getColorCar());
+        buscaId.setBlock(parkingSpotModel.getBlock());
+        buscaId.setModelCar(parkingSpotModel.getModelCar());
+        buscaId.setLicensePlateCar(parkingSpotModel.getLicensePlateCar());
+        buscaId.setBrandCar(parkingSpotModel.getBrandCar());
+        buscaId.setApartment(parkingSpotModel.getApartment());
+        buscaId.setResponsibleName(parkingSpotModel.getResponsibleName());
+
+        return parkingSportRepository.save(buscaId);
+
     }
 }
