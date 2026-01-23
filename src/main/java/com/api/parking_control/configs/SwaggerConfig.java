@@ -7,12 +7,13 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class SwaggerConfig {
+    /*Documentação básica da api, com algumas informações.*/
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
                         .title("Parking Spot API")
-                        .version("1.0")
+                        .version("2.0")
                         .description("Documentation Parking API"));
     }
 
