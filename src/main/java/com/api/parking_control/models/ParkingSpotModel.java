@@ -29,7 +29,7 @@ public class ParkingSpotModel {
     @Column(nullable = false)
     private LocalDateTime registrationDate;
     @Column(nullable = false, length = 130)
-    private String reponsibleName;
+    private String responsibleName;
     @Column(nullable = false, length = 30)
     private String apartment;
     @Column(nullable = false, length = 30)

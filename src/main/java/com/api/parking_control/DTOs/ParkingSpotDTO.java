@@ -28,7 +28,7 @@ public record ParkingSpotDTO(@NotBlank(message = "O campo parkingNumber não pod
         parkingSpotModel.setBrandCar(brandCar);
         parkingSpotModel.setModelCar(modelCar);
         parkingSpotModel.setColorCar(colorCar);
-        parkingSpotModel.setReponsibleName(responsibleName);
+        parkingSpotModel.setResponsibleName(responsibleName);
         parkingSpotModel.setApartment(apartment);
         parkingSpotModel.setBlock(block);
         return parkingSpotModel;
