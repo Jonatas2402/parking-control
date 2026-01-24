@@ -25,18 +25,8 @@ public class ParkingSpotController {
     }
     @PostMapping
     public ResponseEntity<Object> saveParkingSpot(@RequestBody @Valid ParkingSpotDTO parkingSpotDTO){
-        if (parkingSpotService.existisByParkingSpotNumber(parkingSpotDTO.parkingNumber())){
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("conflito:Número da vaga já esta em uso.");
-        }
-        if (parkingSpotService.existsByLicensePlateCar(parkingSpotDTO.licensePlateCar())){
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflito: A placa do carro já está em uso.");
-        }
-        if (parkingSpotService.existsByApartmentAndBlock(parkingSpotDTO.apartment(), parkingSpotDTO.block())){
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Conflito: Vaga de estacionamento já registrada para esse apartamento/bloco");
-        }
-        var parkingSpotModel = parkingSpotDTO.toEntity();
-        parkingSpotModel.setRegistrationDate(LocalDateTime.now(ZoneId.of("UTC")));
-        return ResponseEntity.status(HttpStatus.CREATED).body(parkingSpotService.save(parkingSpotModel));
+        var responseDTO = parkingSpotDTO.toEntity();
+        return ResponseEntity.status(HttpStatus.OK).body(parkingSpotService.save(responseDTO));
     }
     @GetMapping
     public ResponseEntity<List<ParkingSpotModel>> findAll() {
