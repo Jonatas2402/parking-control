@@ -17,6 +17,16 @@ public class ParkingSpotService {
     }
 
     public ParkingSpotModel save(ParkingSpotModel parkingSpotModel) {
+        if (existsByLicensePlateCar(parkingSpotModel.getLicensePlateCar())){
+            throw new RuntimeException("A placa do veiculo já está em uso");
+        }
+        if (existisByParkingSpotNumber(parkingSpotModel.getParkingSpotNumber())){
+            throw new RuntimeException("A vaga já está em uso");
+        }
+        if (existsByApartmentAndBlock(parkingSpotModel.getApartment(), parkingSpotModel.getBlock())){
+            throw new RuntimeException("Vaga de estacionamento já registrada para este apartamento/bloco");
+        }
+
         return parkingSportRepository.save(parkingSpotModel);
     }
 
